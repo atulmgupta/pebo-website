@@ -1,0 +1,6 @@
+# Cloudflare Pages configuration.
+# Enables `npx wrangler pages deploy` to pick up the built site automatically,
+# and documents the project name + output directory for Git-connected deploys.
+name = "pebo-website"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"

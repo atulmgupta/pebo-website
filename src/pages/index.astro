@@ -1,0 +1,444 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+
+const REPO = "https://github.com/atulmgupta/pebo";
+
+const stats = [
+  { num: "37", label: "Curated themes" },
+  { num: "376", label: "Tag icons" },
+  { num: "5", label: "Export formats" },
+  { num: "100%", label: "Your own files" },
+];
+
+const features = [
+  {
+    icon: "markdown",
+    size: "col-3",
+    title: "A real Markdown editor",
+    body: "Foldable headings, bold and italics, links, bullet and numbered lists, task lists, blockquotes, tables, images, and rules. Plain text always stays the source of truth.",
+    kind: "code",
+  },
+  {
+    icon: "diagram",
+    size: "col-3",
+    title: "Diagrams, natively",
+    body: "Mermaid flowcharts and sequence diagrams render directly on a Compose canvas inside your note — no browser, no internet round‑trip.",
+    kind: "diagram",
+  },
+  {
+    icon: "tag",
+    size: "col-2",
+    title: "Tags that pop",
+    body: "Inline #tags with a nested tag tree, plus 376 named icons so your important tags stand out.",
+    kind: "chips",
+  },
+  {
+    icon: "command",
+    size: "col-2",
+    title: "Command palette",
+    body: "Create notes, switch filters, open settings, and jump around — all from the keyboard.",
+    kind: "kbd",
+  },
+  {
+    icon: "export",
+    size: "col-2",
+    title: "Export anywhere",
+    body: "Send any note to HTML, PDF, DOCX, JPG, or PNG. Relative images resolve against your notes folder.",
+    kind: "formats",
+  },
+  {
+    icon: "focus",
+    size: "col-3",
+    title: "Outline with focus",
+    body: "Structure long notes with headings, collapse the sections you are not working on, and dim everything but the current block.",
+    kind: "none",
+  },
+  {
+    icon: "bolt",
+    size: "col-3",
+    title: "Local‑first & offline",
+    body: "Notes load and save straight from the filesystem. No account to start, no server to run — online or off.",
+    kind: "none",
+  },
+];
+
+const swatches = [
+  { name: "Midnight", c: "linear-gradient(135deg,#5b8cff,#7c5cff)" },
+  { name: "Obsidian", c: "#9aa6c4" },
+  { name: "Nord", c: "#88c0d0" },
+  { name: "Dracula", c: "#bd93f9" },
+  { name: "Tokyo Night", c: "#7aa2f7" },
+  { name: "Gruvbox", c: "#fabd2f" },
+  { name: "Solarized", c: "#268bd2" },
+  { name: "Catppuccin", c: "#cba6f7" },
+  { name: "Rosé Pine", c: "#ebbcba" },
+  { name: "Forest", c: "#4ade80" },
+  { name: "Deep Ocean", c: "#22d3ee" },
+  { name: "Synthwave", c: "#ff5edb" },
+];
+
+const storage = [
+  {
+    icon: "folder",
+    badge: "active",
+    badgeText: "Active",
+    title: "On this device",
+    body: "Notes saved as .md files in a local folder you pick.",
+  },
+  {
+    icon: "markdown",
+    badge: "active",
+    badgeText: "Active",
+    title: "Any folder you choose",
+    body: "Already have a folder of .md files? Pebo adopts them and edits in place.",
+  },
+  {
+    icon: "cloud",
+    badge: "built",
+    badgeText: "Built",
+    title: "OneDrive",
+    body: "OAuth PKCE, secure token storage, and two‑way sync — add a client ID to enable.",
+  },
+  {
+    icon: "cloud",
+    badge: "built",
+    badgeText: "Built",
+    title: "Google Drive",
+    body: "Same sync engine as OneDrive — add a client ID to enable.",
+  },
+  {
+    icon: "apple",
+    badge: "apple",
+    badgeText: "Apple",
+    title: "iCloud Drive",
+    body: "Reserved for iOS and macOS, where Apple entitlements apply.",
+  },
+];
+---
+
+<Base>
+  <Nav />
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <span class="hero-badge">
+          <span class="pill">New</span>
+          Personal Edit Board Online
+        </span>
+
+        <h1>
+          Plain‑text notes,<br />
+          <span class="gradient-text">beautifully native.</span>
+        </h1>
+
+        <p class="lead">
+          Pebo is a markdown‑first, local‑first notes app for people who love
+          plain text. Write real Markdown, organize with tags, draw diagrams —
+          and keep everything as ordinary <code>.md</code> files in a folder you control.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href={REPO} target="_blank" rel="noopener">
+            <Icon name="github" /> View on GitHub
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#features">
+            See what it does <Icon name="arrow" />
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span><Icon name="check" /> Free &amp; source‑available</span>
+          <span><Icon name="lock" /> No account required</span>
+          <span><Icon name="bolt" /> Works offline</span>
+        </div>
+
+        <div class="hero-shot reveal">
+          <div class="frame">
+            <img
+              src="/shots/app-dark.png"
+              alt="Pebo's three‑pane workspace: sidebar with a nested tag tree, the note list, and a Markdown editor showing a note titled Welcome to Pebo."
+              width="1920"
+              height="1230"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="container" style="padding-bottom: clamp(24px,5vw,56px)">
+      <div class="stats reveal">
+        {
+          stats.map((s) => (
+            <div class="stat">
+              <div class="num gradient-text">{s.num}</div>
+              <div class="label">{s.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ============ FEATURES (bento) ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Features</span>
+          <h2>Everything you need to think in text</h2>
+          <p class="lead">
+            A focused writing surface with real Markdown power — and not a single
+            thing that gets between you and your words.
+          </p>
+        </div>
+
+        <div class="bento">
+          {
+            features.map((f) => (
+              <article class={`card ${f.size} reveal`}>
+                <span class="ic"><Icon name={f.icon} /></span>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+
+                {f.kind === "code" && (
+                  <div class="mini">
+                    <div><span class="kw"># Release checklist</span></div>
+                    <div>&nbsp;</div>
+                    <div>- [x] Tag the build</div>
+                    <div>- [ ] Update the changelog</div>
+                    <div>&nbsp;</div>
+                    <div><span class="tag">#work</span> <span class="tag">#release</span></div>
+                  </div>
+                )}
+
+                {f.kind === "diagram" && (
+                  <div class="mini flow">
+                    <span class="chip">Start</span>
+                    <Icon name="arrow" />
+                    <span class="chip">Build</span>
+                    <Icon name="arrow" />
+                    <span class="chip">Ship</span>
+                  </div>
+                )}
+
+                {f.kind === "chips" && (
+                  <div class="chips">
+                    <span class="chip"><Icon name="tag" /> #work</span>
+                    <span class="chip"><Icon name="tag" /> #project/pebo</span>
+                    <span class="chip"><Icon name="tag" /> #ideas</span>
+                  </div>
+                )}
+
+                {f.kind === "kbd" && (
+                  <div class="kbd">
+                    <kbd>Ctrl</kbd><kbd>K</kbd>
+                  </div>
+                )}
+
+                {f.kind === "formats" && (
+                  <div class="chips">
+                    <span class="chip">HTML</span>
+                    <span class="chip">PDF</span>
+                    <span class="chip">DOCX</span>
+                    <span class="chip">JPG</span>
+                    <span class="chip">PNG</span>
+                  </div>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKSPACE SPLIT ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="split reverse">
+          <div class="reveal">
+            <span class="eyebrow">Built for flow</span>
+            <h2 style="font-size:clamp(26px,4vw,40px)">A three‑pane workspace that stays out of the way</h2>
+            <ul class="feature-list">
+              <li>
+                <span class="tick"><Icon name="list" /></span>
+                <p><b>Nested tag tree.</b> Branch tags like <code>#project/pebo/ui</code> and navigate your whole library from the sidebar.</p>
+              </li>
+              <li>
+                <span class="tick"><Icon name="table" /></span>
+                <p><b>Tables, task lists &amp; code.</b> Rich Markdown blocks survive every round‑trip, verbatim.</p>
+              </li>
+              <li>
+                <span class="tick"><Icon name="sparkles" /></span>
+                <p><b>Syntax‑highlighted snippets.</b> Paste code and a compact multi‑language lexer lights it up.</p>
+              </li>
+              <li>
+                <span class="tick"><Icon name="check" /></span>
+                <p><b>Pin, filter &amp; restore.</b> Pin notes, filter by All, Untagged, a tag, or Trash, and restore anything.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="split-media reveal">
+            <div class="shot">
+              <img
+                src="/shots/app-light.png"
+                alt="Pebo showing a nested tag tree in the sidebar, a list of notes with connector lines, and a Markdown note open in the editor."
+                width="1920"
+                height="1230"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THEMES ============ -->
+    <section class="section" id="themes" style="padding-top:0">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <span class="eyebrow">Themes</span>
+            <h2 style="font-size:clamp(26px,4vw,40px)">37 themes. Every one in light and dark.</h2>
+            <p class="lead">
+              Curated palettes across Signature, Classics, Nature, Warm, Vibrant,
+              and Light groups. Each ships a full light <b>and</b> dark scheme — set
+              the app to Light, Dark, or System independently.
+            </p>
+            <div class="swatches">
+              {
+                swatches.map((s) => (
+                  <div class="swatch">
+                    <span class="dot" style={`background:${s.c}`}></span>
+                    {s.name}
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="split-media reveal">
+            <div class="shot">
+              <img
+                src="/shots/app-themes.png"
+                alt="Pebo's Appearance settings: a Light/Dark/System mode switch and a grid of theme cards including Midnight, Obsidian, Carbon, Graphite, and Slate."
+                width="1920"
+                height="1230"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STORAGE ============ -->
+    <section class="section" id="storage">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Storage</span>
+          <h2>Bring your own storage</h2>
+          <p class="lead">
+            Your notes are plain Markdown on disk — no proprietary database, no
+            lock‑in. Choose where they live in Settings → Storage.
+          </p>
+        </div>
+
+        <div class="storage-grid">
+          {
+            storage.map((s) => (
+              <article class="store reveal">
+                <div class="top">
+                  <span class="si"><Icon name={s.icon} /></span>
+                  <span class={`badge ${s.badge}`}>{s.badgeText}</span>
+                </div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <p class="lead reveal" style="text-align:center;margin-top:32px;font-size:16px">
+          <Icon name="shield" class="inline-ic" />
+          Pebo never moves or rewrites your files behind your back.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PLATFORMS ============ -->
+    <section class="section" id="platforms" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">One core, every device</span>
+          <h2>Native apps, shared foundation</h2>
+          <p class="lead">
+            Pebo is one Kotlin Multiplatform + Compose codebase — so the same core
+            ships toward native apps instead of a heavy web wrapper.
+          </p>
+        </div>
+
+        <div class="platforms reveal" style="justify-content:center">
+          <span class="plat"><Icon name="monitor" /> <span>Windows<small>Available now</small></span></span>
+          <span class="plat"><Icon name="apple" /> <span>macOS<small>Available now</small></span></span>
+          <span class="plat"><Icon name="monitor" /> <span>Linux<small>Available now</small></span></span>
+          <span class="plat soon"><Icon name="phone" /> <span>iOS<small>Planned</small></span></span>
+          <span class="plat soon"><Icon name="phone" /> <span>Android<small>Planned</small></span></span>
+        </div>
+
+        <p class="lead reveal" style="text-align:center;margin-top:26px;font-size:15px;color:var(--text-dim)">
+          Build a branded installer for your OS today — MSI, DMG, or DEB — straight from the source.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ OPEN SOURCE ============ -->
+    <section class="section" id="open" style="padding-top:0">
+      <div class="container">
+        <div class="band reveal">
+          <div class="band-glow" aria-hidden="true"></div>
+          <span class="eyebrow">Source‑available</span>
+          <h2 style="font-size:clamp(26px,4vw,42px);max-width:18ch">Read the source. Own your words.</h2>
+          <p class="lead" style="max-width:60ch">
+            Pebo is published under the <b>Functional Source License (FSL‑1.1‑ALv2)</b>.
+            Read the code, self‑host it, modify it, and contribute back. Every
+            release automatically becomes Apache‑2.0 two years after it ships.
+          </p>
+          <div class="hero-cta" style="justify-content:flex-start;margin-top:30px">
+            <a class="btn btn-primary btn-lg" href={REPO} target="_blank" rel="noopener">
+              <Icon name="github" /> Explore the code
+            </a>
+            <a class="btn btn-ghost btn-lg" href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noopener">
+              Read the license
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="container" style="padding-bottom:clamp(64px,10vw,120px)">
+      <div class="cta reveal">
+        <h2>Start writing in plain text today</h2>
+        <p>
+          Clone the repo, run one Gradle command, and point Pebo at a folder.
+          Your notes are yours — portable, offline, and future‑proof.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-white btn-lg" href={REPO} target="_blank" rel="noopener">
+            <Icon name="github" /> Get Pebo on GitHub
+          </a>
+          <a class="btn btn-outline btn-lg" href={`${REPO}#getting-started`} target="_blank" rel="noopener">
+            Build from source <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

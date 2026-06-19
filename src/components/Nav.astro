@@ -1,0 +1,49 @@
+---
+import Icon from "./Icon.astro";
+const REPO = "https://github.com/atulmgupta/pebo";
+const links = [
+  { href: "#features", label: "Features" },
+  { href: "#themes", label: "Themes" },
+  { href: "#storage", label: "Storage" },
+  { href: "#platforms", label: "Platforms" },
+  { href: "#open", label: "Open source" },
+];
+---
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Pebo home">
+      <img src="/logo.svg" alt="" width="30" height="30" />
+      Pebo
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        class="icon-btn theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Toggle color theme"
+      >
+        <Icon name="moon" class="moon" />
+        <Icon name="sun" class="sun" />
+      </button>
+      <a class="btn btn-primary" href={REPO} target="_blank" rel="noopener">
+        <Icon name="github" />
+        GitHub
+      </a>
+      <button
+        class="icon-btn nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>

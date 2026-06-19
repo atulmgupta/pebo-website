@@ -1,0 +1,51 @@
+---
+import Icon from "./Icon.astro";
+const REPO = "https://github.com/atulmgupta/pebo";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#top">
+          <img src="/logo.svg" alt="" width="30" height="30" />
+          Pebo
+        </a>
+        <p class="footer-blurb">
+          Personal Edit Board Online — a markdown‑first, local‑first notes app
+          that keeps your writing in plain <code>.md</code> files you own.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="#storage">Storage</a>
+        <a href="#platforms">Platforms</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href={REPO} target="_blank" rel="noopener">Source code</a>
+        <a href={`${REPO}#getting-started`} target="_blank" rel="noopener">Build from source</a>
+        <a href={`${REPO}/releases`} target="_blank" rel="noopener">Releases</a>
+        <a href={`${REPO}/issues`} target="_blank" rel="noopener">Report an issue</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noopener">License (FSL‑1.1‑ALv2)</a>
+        <a href="#open">Source‑available</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} Atul Gupta · Source‑available under FSL‑1.1‑ALv2</span>
+      <span style="display:inline-flex;align-items:center;gap:7px">
+        <Icon name="layers" class="" /> Built with Kotlin Multiplatform &amp; Compose
+      </span>
+    </div>
+  </div>
+</footer>
